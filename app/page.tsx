@@ -421,3 +421,16 @@ export default function Home() {
     </div>
   );
 }
+
+export const bankAccounts = {
+  al_kuraimi: {
+    old: "اكتب رقم الحساب هنا",
+    new: "اكتب رقم الحساب هنا",
+    saudi: "اكتب رقم الحساب هنا",
+  },
+  al_qutaibi: {
+    old: "اكتب رقم الحساب هنا",
+    new: "اكتب رقم الحساب هنا",
+    saudi: "اكتب رقم الحساب هنا",
+  }
+};
