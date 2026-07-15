@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { supabase } from "./supabaseClient";
 interface Product {
   id: number;
   name: string;
@@ -137,28 +138,30 @@ export default function Home() {
     }
   };
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customerName || !customerPhone || !receiptFile) return alert("الرجاء إدخال بياناتك بالكامل وإرفاق صورة إشعار الإيداع!");
+  const handlePlaceOrder = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!customerName || !customerPhone) return alert("الرجاء تعبئة الاسم ورقم الهاتف");
 
-    const newOrder: Order = {
-      id: orders.length + 1001,
-      customerName, customerPhone, bankName: selectedBank,
-      totalAmount: cartTotal, receiptImage: receiptFile, status: "pending",
-      items: cart.map(i => `${i.product.name} (${i.quantity} قطع)`).join(" ، ")
-    };
+  const { error } = await supabase
+    .from('orders')
+    .insert([
+      { 
+        customer_name: customerName,
+        phone: customerPhone,
+        bank_name: selectedBank,
+        amount: cartTotal.toString()
+      },
+    ]);
 
-    setProducts(products.map(p => {
-      const cartItem = cart.find(item => item.product.id === p.id);
-      return cartItem ? { ...p, quantity: Math.max(0, p.quantity - cartItem.quantity) } : p;
-    }));
-
-    setOrders([...orders, newOrder]);
+  if (error) {
+    console.error("خطأ:", error);
+    alert("حدث خطأ، حاول مرة أخرى");
+  } else {
+    alert("تم إرسال طلبك بنجاح!");
     setCart([]);
     setShowCheckout(false);
-    setCustomerName(""); setCustomerPhone(""); setReceiptFile(null);
-    alert("تم إرسال طلبك وسند الإيداع بنجاح! سيقوم مسؤول الموقع بمراجعة الحساب وتأكيد طلبك قريباً.");
-  };
+  }
+};
 
   const confirmOrder = (orderId: number) => {
     setOrders(orders.map(o => o.id === orderId ? { ...o, status: "confirmed" } : o));
