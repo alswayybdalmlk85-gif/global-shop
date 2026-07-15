@@ -60,6 +60,9 @@ export default function Home() {
   const [customerPhone, setCustomerPhone] = useState("");
   const [selectedBank, setSelectedBank] = useState("الكريمي");
   const [receiptFile, setReceiptFile] = useState<string | null>(null);
+  const MY_KRIMI_OLD = "3140285788";
+  const MY_KRIMI_NEW = "3137799005";
+  const MY_KRIMI_SAUDI = "3140410712";
 
   // حقول إضافة بضاعة جديدة
   const [newName, setNewName] = useState("");
@@ -256,6 +259,18 @@ export default function Home() {
                     <p className="text-[11px] font-bold text-purple-800">🏦 بنك القطيبي الإسلامي</p>
                     <p className="text-sm font-black mt-0.5 text-gray-800">رقم الحساب: <span className="text-purple-600 select-all">{MY_QUTAIBI_ACCOUNT}</span></p>
                   </div>
+                  <div className="p-3 border border-blue-50 bg-blue-50/50 rounded-xl">
+                    <p className="text-[11px] font-bold text-blue-800">بنك الكريمي - عملة قديمة</p>
+                    <p className="text-sm font-black mt-0.5 text-gray-800">{MY_KRIMI_OLD}</p>
+                </div>
+                <div className="p-3 border border-blue-50 bg-blue-50/50 rounded-xl">
+                    <p className="text-[11px] font-bold text-blue-800">بنك الكريمي - عملة جديدة</p>
+                    <p className="text-sm font-black mt-0.5 text-gray-800">{MY_KRIMI_NEW}</p>
+                </div>
+                 <div className="p-3 border border-blue-50 bg-blue-50/50 rounded-xl">
+                    <p className="text-[11px] font-bold text-blue-800">بنك الكريمي - سعودي</p>
+                    <p className="text-sm font-black mt-0.5 text-gray-800">{MY_KRIMI_SAUDI}</p>
+                </div>
                 </div>
 
                 <form onSubmit={handlePlaceOrder} className="space-y-3.5 text-xs">
@@ -421,16 +436,3 @@ export default function Home() {
     </div>
   );
 }
-
-export const bankAccounts = {
-  al_kuraimi: {
-    old: "اكتب رقم الحساب هنا",
-    new: "اكتب رقم الحساب هنا",
-    saudi: "اكتب رقم الحساب هنا",
-  },
-  al_qutaibi: {
-    old: "اكتب رقم الحساب هنا",
-    new: "اكتب رقم الحساب هنا",
-    saudi: "اكتب رقم الحساب هنا",
-  }
-};
