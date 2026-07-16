@@ -274,6 +274,11 @@ export default function Home() {
                     <p className="text-[11px] font-bold text-blue-800">بنك الكريمي - سعودي</p>
                     <p className="text-sm font-black mt-0.5 text-gray-800">{MY_KRIMI_SAUDI}</p>
                 </div>
+                <div className="p-3 border border-dlue-50bg-blue50/50 rounded-x1">
+                <p className="text-[11px] font-bold text-blue-800">     
+                                           :للتواصل عبر الواتس
+                  <span className="text-sm font-black mt-05 text-gray-800"> 00967782372161 </span>                         
+                </p>
                 </div>
 
                 <form onSubmit={handlePlaceOrder} className="space-y-3.5 text-xs">
