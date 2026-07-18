@@ -275,7 +275,19 @@ export default function Home() {
                     <p className="text-sm font-black mt-0.5 text-gray-800">{MY_KRIMI_SAUDI}</p>
                 </div>
                 </div>
-
+                <div className="mt-2 mb-4 p-3 bg-green-50 rounded-lg border border-green-200 text-center">
+                        <p className="text-sm text-green-800">
+                         للاستفسار عن التحويل:
+                              <a 
+                            href="https://wa.me/967782372161" 
+                           target="_blank" 
+                          rel="noopener noreferrer"
+                         className="mr-2 text-blue-600 font-bold underline"
+    >
+                        تواصل معنا واتساب
+                    </a>
+                   </p>
+                 </div>
                 <form onSubmit={handlePlaceOrder} className="space-y-3.5 text-xs">
                   <div>
                     <label className="block font-bold mb-1 text-gray-700">اسم العميل بالكامل</label>
@@ -335,19 +347,6 @@ export default function Home() {
                 التحقق من الهوية السيبرانية والدخول 🚀
               </button>
             </form>
-          </div>
-          <div className="mt-4 p-4 bg-green-50 rounded-lg border border-green-200">
-           <p className="text-sm text-green-800 font-semibold">
-                               للتواصل والاستفسار:  
-            <a 
-             href="https://wa.me/967782372161" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="ml-2 text-blue-600 hover:underline"
-    >
-               راسلنا عبر واتساب
-            </a>
-           </p>
           </div>
         </main>
       )}
