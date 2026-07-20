@@ -3,6 +3,9 @@
 import { useState } from "react";
 
 import { supabase } from "./supabaseClient";
+
+import AddShipmentForm from "./AddShipment";
+
 interface Product {
   id: number;
   name: string;
@@ -210,7 +213,6 @@ export default function Home() {
                         <p className="text-[10px] text-gray-400 mt-1">المتوفر: {product.quantity} قطع</p>
                       </div>
                       <div className="mt-3">
-                        <span className="text-base md:text-lg font-black text-blue-600 block">${product.salePrice}</span>
                         <button onClick={() => addToCart(product)} disabled={product.quantity === 0} className="w-full bg-gray-900 hover:bg-blue-600 text-white py-2 rounded-xl text-[11px] font-bold mt-2 transition">
                           {product.quantity === 0 ? "نفذت" : "إضافة للسلة 🛒"}
                         </button>
@@ -219,6 +221,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+              <AddShipmentForm />
             </div>
 
             {/* سلة المشتريات */}
